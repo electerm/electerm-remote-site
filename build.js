@@ -11,7 +11,8 @@ import linkCategories from './src/data/links.js'
 
 const root = process.cwd()
 const worker = WorkerConfigSchema.parse(config.worker)
-const [styles, bundle, logo] = await Promise.all([
+const icon = 'https://electerm.org/electerm.png'
+const [styles, bundle] = await Promise.all([
   readFile('src/css/home.styl', 'utf8'),
   build({
     entryPoints: ['src/js/pages/home.js'],
@@ -19,8 +20,7 @@ const [styles, bundle, logo] = await Promise.all([
     minify: true,
     target: 'es2020',
     write: false
-  }),
-  readFile('src/static/electerm.png', 'base64')
+  })
 ])
 
 // Render one asset for the exact root route. No site assets use broker paths.
@@ -28,7 +28,7 @@ const css = stylus(styles).set('filename', 'src/css/home.styl').set('include css
 const js = bundle.outputFiles[0].text
 const page = pug.renderFile('src/views/index.pug', {
   lang, linkCategories, css, js,
-  icon: 'data:image/png;base64,' + logo,
+  icon,
   server: 'https://github.com/electerm/electerm-remote-server',
   dashboard: 'https://remote-status.electerm.org/'
 })
@@ -39,7 +39,7 @@ const policy = [
   "default-src 'none'",
   `script-src 'sha256-${hash}' https://www.googletagmanager.com https://media.ethicalads.io https://server.ethicalads.io/api/v1/decision/`,
   "style-src 'unsafe-inline'",
-  'img-src data: https://*.ethicalads.io https://*.google-analytics.com https://*.googletagmanager.com',
+  `img-src ${icon} data: https://*.ethicalads.io https://*.google-analytics.com https://*.googletagmanager.com`,
   'connect-src https://remote-status.electerm.org https://*.ethicalads.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com',
   "base-uri 'none'",
   "frame-ancestors 'none'",

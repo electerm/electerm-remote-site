@@ -24,7 +24,11 @@ test('only the exact homepage is routed to this Worker', () => {
 
 test('the homepage needs no asset requests to the remote server', () => {
   assert.deepEqual(readdirSync(output + '/assets').sort(), ['_headers', 'index.html'])
-  assert.doesNotMatch(html, /<script src|rel="stylesheet"|<img src="(?!data:)/)
+  assert.doesNotMatch(html, /<script src|rel="stylesheet"|data:image/)
+  const icon = 'https://electerm.org/electerm.png'
+  assert.ok(html.includes('<link rel="icon" href="' + icon + '">'))
+  assert.ok(html.includes('<img src="' + icon + '"'))
+  assert.ok(headers.includes('img-src ' + icon + ' '))
   assert.match(html, /href="https:\/\/electerm.org\/zh-cn\/#downloads"/)
   assert.match(html, /https:\/\/remote-status.electerm.org\/api\/status/)
   const requests = html.match(/(?:fetch\(["']|href="|src=")[^'"]+/g)
