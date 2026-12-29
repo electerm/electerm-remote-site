@@ -1,0 +1,92 @@
+.guide-top, .switch, .note {
+  display: flex;
+  align-items: center;
+}
+.guide-top { justify-content: space-between; }
+.guide {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  padding: 46px 0 56px;
+}
+.switch {
+  padding: 4px;
+  gap: 3px;
+  border-radius: 11px;
+  background: #eaf0ed;
+}
+.switch button {
+  border-radius: 8px;
+  padding: 7px 18px;
+  line-height: 1.5;
+  font-weight: 550;
+  color: var(--muted);
+  font-size: 14px;
+}
+.switch button:hover {
+  color: var(--green);
+}
+.switch [aria-pressed='true'] {
+  background: #fff;
+  color: var(--green);
+  box-shadow: 0 1px 4px #1e403222;
+}
+.guide ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  margin: 36px 0 26px;
+}
+.guide li {
+  position: relative;
+}
+.guide li:before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 47px;
+  right: 0;
+  border-top: 1px dashed #c6d7cf;
+}
+.guide li:last-child:before {
+  display: none;
+}
+.n {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--green);
+  background: #ddf3e9;
+  font:
+    600 15px/1 ui-monospace,
+    monospace;
+}
+.guide h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  margin: 14px 0 7px;
+  font-weight: 630;
+}
+.guide li p,
+.note {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.note {
+  gap: 9px;
+  font-size: 14px;
+}
+.note .i {
+  color: var(--green);
+}
+.note a {
+  color: var(--green);
+  font-weight: 550;
+}
+.note a:hover {
+  text-decoration: underline;
+}

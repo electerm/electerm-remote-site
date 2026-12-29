@@ -1,0 +1,13 @@
+section.wrap.hero
+  div
+    h1!= lang.heading
+    p.lead(data-i18n='lead')= lang.lead
+    .actions
+      a.primary(href=lang.downloadUrl)
+        +symbol('download')
+        span(data-i18n='download')= lang.download
+      a.secondary(href='#guide')
+        span(data-i18n='guide')= lang.guide
+        +symbol('arrow')
+    include platforms
+  include ../../static/desktop.svg

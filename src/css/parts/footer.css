@@ -1,0 +1,17 @@
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  line-height: 1.8;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  padding: 23px 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.site-footer a {
+  color: var(--green);
+  font-weight: 550;
+}
+.site-footer a:hover { text-decoration: underline; }

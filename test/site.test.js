@@ -27,17 +27,44 @@ test('the homepage needs no asset requests to the remote server', () => {
   assert.doesNotMatch(html, /<script src|rel="stylesheet"|<img src="(?!data:)/)
   assert.match(html, /href="https:\/\/electerm.org\/zh-cn\/#downloads"/)
   assert.match(html, /https:\/\/remote-status.electerm.org\/api\/status/)
-  const requests = html.match(/(?:fetch\('|href="|src=")[^'"]+/g)
+  const requests = html.match(/(?:fetch\(["']|href="|src=")[^'"]+/g)
   assert.ok(requests.every(url => !url.includes('/v1') && !url.includes('/admin') && !url.includes('/healthz')))
   assert.ok(!html.includes('new WebSocket'))
 })
 
-test('the content security policy permits the bundled code and public status feed', () => {
-  assert.match(headers, /connect-src https:\/\/remote-status\.electerm\.org;/)
-  for (const tag of ['script', 'style']) {
-    const [, source] = html.match(new RegExp('<' + tag + '>([^]*?)</' + tag + '>'))
-    const digest = createHash('sha256').update(source).digest('base64')
-    assert.ok(headers.includes(tag + "-src 'sha256-" + digest + "';"))
-    if (tag === 'script') assert.doesNotThrow(() => new Function(source))
+test('resource links point to their original sites in both locales', () => {
+  const section = html.match(/<section class="links-section"[^]*?<\/section>/)[0]
+  const urls = Array.from(section.matchAll(/href="([^"]+)"/g), match => match[1])
+  assert.equal((section.match(/class="link-category"/g) || []).length, 3)
+  assert.ok(urls.length >= 31)
+  for (const url of urls) assert.equal(new URL(url).protocol, 'https:')
+  assert.ok(urls.includes('https://electerm.org/videos/'))
+  assert.ok(urls.includes('https://electerm.org/sponsor-electerm/'))
+  for (const locale of ['zh-cn', 'en']) {
+    const copy = JSON.parse(readFileSync('src/data/' + locale + '.json'))
+    for (const [, key] of html.matchAll(/data-i18n="([^"]+)"/g)) {
+      assert.ok(copy[key], locale + ': ' + key)
+    }
+    assert.equal(copy.guides.length, 3)
+    for (const guide of copy.guides) assert.equal(guide.steps.length, 3)
   }
+})
+
+test('the production script and publisher match electerm.org', () => {
+  const [, source] = html.match(/<script>([^]*?)<\/script>/)
+  const digest = createHash('sha256').update(source).digest('base64')
+  assert.ok(headers.includes("script-src 'sha256-" + digest + "' "))
+  assert.ok(!headers.match(/script-src [^;]*'unsafe-/))
+  assert.doesNotThrow(() => new Function(source))
+  assert.ok(source.includes('G-LCY5SM7M8J'))
+  assert.ok(source.includes('https://www.googletagmanager.com/gtag/js?id='))
+  assert.ok(source.includes('https://media.ethicalads.io/media/client/ethicalads.min.js'))
+  assert.equal((html.match(/data-ea-publisher="electermorg"/g) || []).length, 1)
+  const scripts = headers.match(/script-src ([^;]+)/)[1]
+  for (const origin of ['www.googletagmanager.com', 'media.ethicalads.io', 'server.ethicalads.io/api/v1/decision/']) {
+    assert.ok(scripts.includes('https://' + origin))
+  }
+  const connect = headers.match(/connect-src ([^;]+)/)[1]
+  assert.ok(connect.includes('https://remote-status.electerm.org'))
+  assert.ok(connect.includes('https://*.google-analytics.com'))
 })

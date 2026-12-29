@@ -1,0 +1,51 @@
+// Reserve space only for a filled slot. Blocked and dismissed ads take none.
+body
+  padding-bottom var(--ad-height, 0)
+
+.ethical-ad-wrapper
+  display none
+  position fixed
+  bottom 0
+  left 0
+  right 0
+  z-index 998
+  min-height 56px
+  align-items center
+  justify-content center
+  padding 8px 30px
+  background var(--color-bg-alt)
+  border-top 1px solid var(--color-border)
+
+  &:not([hidden]):has(.ethical-ad-unit.loaded)
+    display flex
+
+  @media (min-width: 1420px)
+    left auto
+    right 24px
+    bottom 24px
+    min-height auto
+    max-width 300px
+    padding 0
+    border none
+    border-radius 10px
+    background var(--color-bg)
+    box-shadow 0 10px 24px rgba(0,0,0,.12)
+
+  .ad-close-btn
+    position absolute
+    top 4px
+    right 4px
+    z-index 1
+    width 24px
+    height 24px
+    font-size 17px
+    line-height 1
+    border-radius 50%
+    color var(--muted)
+    background var(--color-bg-alt)
+    &:hover
+      color var(--ink)
+
+@media (min-width: 1420px)
+  body:has(.ethical-ad-wrapper:not([hidden]) .ethical-ad-unit.loaded)
+    padding-bottom calc(var(--ad-height, 0px) + 32px)

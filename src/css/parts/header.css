@@ -1,0 +1,44 @@
+header, .brand, nav, nav a, nav button {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  height: 82px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-weight: 680;
+  font-size: 21px;
+  letter-spacing: -0.65px;
+  gap: 11px;
+}
+nav {
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 520;
+  color: #42514e;
+}
+nav a,
+nav button {
+  gap: 7px;
+}
+#health:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: var(--state, #8d9d9a);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--state, #8d9d9a) 12%, transparent);
+  margin-right: 3px;
+}
+#lang {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+#health[data-status] { --state: #c57612; }
+#health[data-status='operational'] { --state: #00966c; }
+#health:is([data-status='unknown'], [data-status='unavailable'], [data-status='checking']) {
+  --state: #82918b;
+}

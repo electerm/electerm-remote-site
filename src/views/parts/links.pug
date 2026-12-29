@@ -1,0 +1,16 @@
+section.links-section(aria-labelledby='resources-title')
+  .wrap
+    .section-header
+      h2#resources-title(data-i18n='resourcesTitle')= lang.resourcesTitle
+      p(data-i18n='resourcesSubtitle')= lang.resourcesSubtitle
+    .links-grid
+      each category in linkCategories
+        .link-category
+          - const key = 'resources' + category.key
+          h3(data-i18n=key)= lang[key]
+          ul.link-list
+            each link in category.links
+              if link.external
+                li: a(href=link.url target='_blank' rel='noreferrer')= link.title
+              else
+                li: a(href=link.url)= link.title

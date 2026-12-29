@@ -1,0 +1,87 @@
+{
+  "title": "Electerm Remote · Remote desktop",
+  "heading": "Remote desktop,<br>right in <strong>Electerm.</strong>",
+  "lead": "Share your screen and control a second computer with your mouse and keyboard. Connect over a LAN or the internet without an account.",
+  "download": "Get Electerm",
+  "guide": "How to connect",
+  "section": "Connect two computers",
+  "deploy": "Self-host ↗",
+  "source": "Server source ↗",
+  "status": "Service status ↗",
+  "guides": [
+    {
+      "name": "Official service",
+      "steps": [
+        {
+          "title": "Start sharing",
+          "body": "On the host, open Settings → Electerm Remote. Select Official and click Start sharing."
+        },
+        {
+          "title": "Join as the viewer",
+          "body": "Send the invitation and password separately. The viewer pastes the link into Quick Connect and enters the password."
+        },
+        {
+          "title": "Approve on the host",
+          "body": "Only accept requests from people you trust. Click Stop sharing when you’re done."
+        }
+      ],
+      "note": "The official preview allows five minutes per session. Both desktops need a version of Electerm with internet support."
+    },
+    {
+      "name": "LAN",
+      "steps": [
+        {
+          "title": "Choose a LAN address",
+          "body": "On the host, open Settings → Electerm Remote. Select LAN and a local IP address the other computer can reach."
+        },
+        {
+          "title": "Share a temporary link",
+          "body": "Use a temporary password and click Start sharing. Copy the link next to Quick Connect and send it privately."
+        },
+        {
+          "title": "Connect from the viewer",
+          "body": "Paste the link into Quick Connect and press Enter. Click Stop sharing on the host when done."
+        }
+      ],
+      "note": "The temporary LAN link includes the password. Anyone who can reach the host with it can take control without further approval. Only share on a trusted network."
+    },
+    {
+      "name": "Self-hosted",
+      "steps": [
+        {
+          "title": "Deploy the server",
+          "body": "Start the server with Docker Compose. Forward /v1 through an HTTPS reverse proxy with WebSocket support."
+        },
+        {
+          "title": "Start sharing",
+          "body": "Open Settings → Electerm Remote on the host. Select Custom server, enter the hostname and port, then click Start sharing."
+        },
+        {
+          "title": "Invite and approve",
+          "body": "Send the invitation and password separately. Once the viewer joins via Quick Connect, approve the request on the host."
+        }
+      ],
+      "note": "Use desktop apps with internet support. Your server sets the session duration and capacity."
+    }
+  ],
+  "setup": "Deployment guide ↗",
+  "states": {
+    "unknown": "Service status",
+    "operational": "Operational",
+    "sessions_full": "Sessions full",
+    "invitations_full": "Invites full",
+    "quota_exhausted": "Quota reached",
+    "meter_unavailable": "Meter offline",
+    "degraded": "Degraded",
+    "checking": "Checking",
+    "unavailable": "Status unknown"
+  },
+  "footerPrivacyPolicy": "Privacy Policy",
+  "resourcesTitle": "Resources",
+  "resourcesSubtitle": "Everything you need to get started",
+  "resourcesOfficial": "Official",
+  "resourcesEcosystem": "Ecosystem",
+  "resourcesCommunity": "Community",
+  "closeAd": "Close ad",
+  "downloadUrl": "https://electerm.org/#downloads"
+}

@@ -1,0 +1,17 @@
+section#guide.guide(aria-labelledby='guide-title')
+  .wrap
+    .guide-top
+      h2#guide-title(data-i18n='section')= lang.section
+      .switch(role='group' aria-labelledby='guide-title')
+        each mode, index in lang.guides
+          button(aria-pressed=index === 0 ? 'true' : 'false')= mode.name
+    div(aria-live='polite')
+      ol
+        each step, index in lang.guides[0].steps
+          li
+            span.n= index + 1
+            h3= step.title
+            p= step.body
+      p.note
+        +symbol('info')
+        span#hint= lang.guides[0].note
