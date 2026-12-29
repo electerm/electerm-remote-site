@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在两台电脑之间共享桌面，使用键盘和鼠标远程操作。了解如何通过局域网、官方服务或自建服务器使用 Electerm Remote。">
+<link rel="canonical" href="https://remote.electerm.org/">
+<title>Electerm Remote · 远程桌面</title>
+<link rel="icon" href="electerm.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true">
+<defs>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+</defs>
+</svg>
+<main><div class="top">
+<header class="wrap">
+  <a href="#" class="brand"><img src="electerm.png" width="35" height="35" alt="">Electerm Remote</a>
+  <nav>
+    <a id="deploy-nav" href="https://github.com/electerm/electerm-remote-server#self-host-with-docker-compose">自建服务 ↗</a>
+    <a id="health" href="https://remote-status.electerm.org/" aria-live="polite">服务状态</a>
+    <a id="repo" href="https://github.com/electerm/electerm-remote-server">GitHub ↗</a>
+    <button id="lang" lang="en"><svg class="i" aria-hidden="true"><use href="#globe"/></svg><span>EN</span></button>
+  </nav>
+</header>
+
+<section class="wrap hero">
+  <div>
+    <h1>远程桌面，<br>就在 <strong>Electerm</strong> 里。</h1>
+    <p class="lead">在两台电脑之间共享桌面，用鼠标和键盘远程操作。无需注册账号，局域网和互联网都能用。</p>
+    <div class="actions">
+      <a class="primary" href="https://electerm.org/zh-cn/#downloads"><svg class="i" aria-hidden="true"><use href="#download"/></svg><span>下载 Electerm</span></a>
+      <a class="secondary" href="#guide"><span>如何连接</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="systems">
+      <span><svg class="i filled" aria-hidden="true" viewBox="0 0 24 24"><path d="m1 4 9-1v8H1zM12 2.8 23 1v10H12zM1 13h9v8l-9-1zm11 0h11v10l-11-1.6z"/></svg>Windows</span>
+      <span><svg class="i filled" aria-hidden="true" viewBox="0 0 24 24"><path d="M16.9.5c.1 2.8-1.8 5.2-4.7 5.4-.2-2.5 2.1-5.2 4.7-5.4ZM20 7.9c-4.3 2.6-3.3 8 .9 9.4-1 2.5-2.7 6.2-5 6.2-1.4 0-2.5-1-4-1s-2.6 1-4 1c-2.7 0-6-6.4-6-10.7 0-4.8 3.3-7 6.2-7 1.5 0 3 1.1 4 1.1 1.3 0 2.7-1.1 4.2-1.1 1.4 0 2.8.4 3.7 2.1Z"/></svg>macOS</span>
+      <span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="1.7" y="3.2" width="20.6" height="17.6" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg>Linux</span>
+    </div>
+  </div>
+  <svg class="art" viewBox="0 0 620 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="wash"><stop stop-color="#ceeee1"/><stop offset="1" stop-color="#e8f7ee" stop-opacity="0"/></radialGradient>
+      <radialGradient id="falloff"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+      <mask id="edge"><ellipse cx="310" cy="230" rx="310" ry="230" fill="url(#falloff)"/></mask>
+      <pattern id="dot" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.05" fill="#5c9487" opacity=".42"/></pattern>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#88d3d5"/><stop offset=".7" stop-color="#fff4c7"/><stop offset="1" stop-color="#ffd495"/></linearGradient>
+      <linearGradient id="ridge" x2=".7" y2=".4"><stop stop-color="#328779"/><stop offset="1" stop-color="#83c19a"/></linearGradient>
+      <linearGradient id="metal" x2="1" y2=".35"><stop stop-color="#d2e0dc"/><stop offset=".52" stop-color="#f8fbf9"/><stop offset="1" stop-color="#c0d5cd"/></linearGradient>
+      <linearGradient id="foot" x2="0" y2="1"><stop stop-color="#788d87"/><stop offset=".57" stop-color="#c3d4cf"/><stop offset="1" stop-color="#f8fcfa"/></linearGradient>
+      <linearGradient id="rim"><stop stop-color="#829791"/><stop offset=".4" stop-color="#d1dbd9"/><stop offset="1" stop-color="#849b94"/></linearGradient>
+      <filter id="shadow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+      <path id="pine" d="M0 0l-3 9h1.5l-3 6h2l-4 7h13l-4-7h2l-3-6H3z"/>
+      <g id="pines">
+        <use href="#pine" transform="translate(0 6) scale(.7)"/>
+        <use href="#pine" x="6" y="1"/>
+        <use href="#pine" transform="translate(11 -9) scale(1.38)"/>
+        <use href="#pine" x="18" y="2"/><use href="#pine" x="25" y="-3"/>
+        <use href="#pine" transform="translate(32 4) scale(.85)"/>
+      </g>
+      <clipPath id="screen"><rect width="272" height="163" rx="2"/></clipPath><g id="wallpaper" clip-path="url(#screen)">
+        <path fill="url(#sky)" d="M0 0h272v163H0z"/>
+        <circle cx="177" cy="65" r="36" fill="#fff8cc" opacity=".23"/>
+        <circle cx="177" cy="65" r="25" fill="#fff9d2"/>
+        <path fill="#fff" opacity=".67" d="M21 40q4-5 11-5 3-10 14-6 8-15 18-5 4 3 5 9 9-2 15 4l14 3zM196 33q3-6 15-5 5-10 15-3 5-2 9 4l12 4zM90 57q5-4 12-4 5-9 14-2 7-1 10 3l14 3z"/>
+        <path fill="#90c8ba" d="M0 81l31-8 10 3 28-10 18 4 12-3 22 15 24-6 12 7 17-6 30 8 12-6 10 3 46-15v96H0z"/>
+        <path fill="url(#ridge)" d="M0 57l26 5 9 5 19 4 16 9 19 1 25 10 15-1 36 15 46 10 61-11v59H0z"/>
+        <path fill="#3e9d88" d="M272 63l-31 8-20 14-20 2-25 13-18 4-28 10-32 4-98 27v18h272z"/>
+        <path fill="#197c6b" d="M0 81l32 7 23 12 20 2 15 6 19 2 25 11 46 9 92 14v19H0z"/>
+        <path fill="#125b53" d="M272 93l-33 9-23 14-30 7-34 8-43 5-73 27h236z"/>
+        <g fill="#125b53"><use href="#pines" transform="translate(241 84) scale(.8)"/><use href="#pines" transform="translate(221 102) scale(.55)"/></g>
+        <path fill="#0b4941" d="M0 109l38 13 45 11 24 10 46 9 33 11H0z"/>
+        <g fill="#0b4941"><use href="#pines" transform="translate(-5 83) scale(1.8)"/><use href="#pines" transform="translate(55 119) scale(.7)"/></g>
+        <path fill="#103c39" d="M272 126l-24 3-42 15-32 6-83 13h181z"/>
+        <g fill="#103c39"><use href="#pines" transform="translate(207 124) scale(1.1)"/><use href="#pines" transform="translate(247 93) scale(1.8)"/></g>
+        <path d="M106 27q6-1 9 4 2-5 8-5m3 10q3-1 5 2 1-3 5-3" fill="none" stroke="#326761" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M140 84l5 29 6-7 7 11 5-3-7-11 10-2z" stroke="#173c38" fill="white" stroke-width="1.7" stroke-linejoin="round"/>
+      </g>
+      <pattern id="keys" width="14" height="9" patternUnits="userSpaceOnUse"><rect width="12" height="7.2" rx="1.5" fill="#354947"/></pattern>
+    </defs>
+    <ellipse cx="310" cy="230" rx="310" ry="230" fill="url(#wash)"/>
+    <path d="M0 0h620v460H0z" fill="url(#dot)" mask="url(#edge)"/>
+    <g filter="url(#shadow)" fill="#215448" opacity=".19">
+      <path d="M298 311l221-63 67 30-207 68z"/><path d="M31 380l237-68 118 73-240 61z"/>
+    </g>
+    <path d="M122 218v-63q0-14 15-18l82-20q15-4 28 2l67 31" stroke="#0b926e" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="183" cy="126" r="35" fill="#bcead9" opacity=".6"/>
+    <circle cx="183" cy="126" r="27" fill="#008564" stroke="#fff" stroke-width="2"/>
+    <path d="M170 121h25l-6-6m6 16h-25l6 6" stroke="white" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#415b56" stroke-width="1.45" stroke-linejoin="round">
+      <path d="M362 299v6l54 23 104-24v-6" fill="url(#rim)"/>
+      <path d="m362 299 106-25 52 24-104 24z" fill="url(#metal)"/>
+      <path d="m397 234 1 41q0 10 9 14l30 13 48-11-28-14q-8-4-8-12v-42z" fill="url(#foot)" stroke="none"/>
+      <path d="m397 234 1 41q0 10 9 14l30 13m48-11-28-14q-8-4-8-12v-42" fill="none"/>
+      <path d="M288 90l272-63q5-1 10 2l6 4q5 2 5 10v174q0 10-10 13l-266 62q-6 1-10-1l-9-6z" fill="url(#rim)"/>
+      <g transform="matrix(1 -.23 0 1 281 94)">
+        <rect width="290" height="195" rx="10" fill="#1d3635" stroke="#102a28" stroke-width="2"/>
+        <g stroke="none" transform="translate(9 10)"><use href="#wallpaper"/></g>
+        <circle r="1.7" cx="145" cy="5" fill="#6a837f" stroke="none"/>
+        <circle r="1.8" cx="273" cy="184" fill="#96f8c3" stroke="none"/>
+      </g>
+      <g transform="matrix(1 -.23 .135 1 28 218)">
+        <rect x="-4" y="-2" width="225" height="151" rx="9" fill="url(#metal)"/>
+        <rect width="223" height="150" rx="8" fill="#1d3635" stroke="#112d28" stroke-width="2"/>
+        <g stroke="none" transform="translate(7 8) scale(.768)"><use href="#wallpaper"/></g>
+        <circle r="1.45" cx="111" cy="4" fill="#829994" stroke="none"/>
+        <path d="M14 144h195" stroke="#516b64" stroke-width="2.5"/>
+      </g>
+      <path d="M48 367v7q0 4 6 7l98 54q6 4 18 1l197-45q9-2 9-8v-5l-226 30z" fill="url(#rim)"/>
+      <path d="m48 367 223-51 101 57q9 5-2 8l-204 47q-9 2-14-1z" fill="url(#metal)"/>
+      <g transform="matrix(1 -.23 1.28 .72 68 368)">
+        <rect width="196" height="45" fill="url(#keys)" stroke="none"/>
+        <path d="M58 38h80v5H58z" fill="#354947" stroke="#354947"/>
+        <rect x="64" y="49" width="68" height="19" rx="2" fill="#dce7e2" stroke="#8ba29b" stroke-width=".9"/>
+      </g>
+      <path d="m68 382 12 7m8 4 5 3" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="m230 414 65-15" stroke-width="3"/>
+    </g>
+  </svg>
+</section>
+
+</div>
+<section class="guide" id="guide" aria-labelledby="guide-title">
+ <div class="wrap">
+   <div class="guide-top">
+     <h2 id="guide-title">连接两台电脑</h2>
+     <div role="group" aria-labelledby="guide-title" class="switch">
+       <button aria-pressed="true">官方服务</button>
+       <button aria-pressed="false">局域网</button>
+       <button aria-pressed="false">自建服务器</button>
+     </div>
+   </div>
+   <div aria-live="polite">
+    <ol>
+      <li><span class="n">1</span><h3>在主机上启动共享</h3><p>打开「设置 → Electerm Remote」，选择 Official，点击「启动共享」。</p></li>
+      <li><span class="n">2</span><h3>在另一台电脑上连接</h3><p>将邀请链接和密码分开发给对方。对方在「快速连接」中粘贴链接，再输入密码。</p></li>
+      <li><span class="n">3</span><h3>在主机上确认</h3><p>确认是你信任的人后再允许连接。结束时，点击「停止共享」。</p></li>
+    </ol>
+    <p class="note"><svg aria-hidden="true" class="i"><use href="#info"/></svg><span id="hint">官方服务预览版每次最多连接 5 分钟。两台电脑都需要支持互联网连接的 Electerm 桌面版。</span></p>
+   </div>
+ </div>
+</section>
+</main><footer class="wrap"><span>Electerm Remote · MIT</span><a id="source" href="https://github.com/electerm/electerm-remote-server">服务端源码 ↗</a><a id="dashboard" href="https://remote-status.electerm.org/">查看服务状态 ↗</a></footer>
+<script src="site.js"></script>
+</body>
+</html>

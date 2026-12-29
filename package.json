@@ -1,0 +1,17 @@
+{
+  "name": "electerm-remote-site",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node build.js && python3 -m http.server 8788 --bind 127.0.0.1 --directory dist",
+    "test": "node --test",
+    "build": "node build.js && cf deploy --prebuilt --dry-run",
+    "deploy": "npm run build && cf deploy --prebuilt"
+  },
+  "devDependencies": {
+    "@cloudflare/build-output-utils": "1.0.5",
+    "@cloudflare/config": "1.3.1",
+    "cf": "1.4.0"
+  }
+}
