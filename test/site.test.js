@@ -25,7 +25,7 @@ test('only the exact homepage is routed to this Worker', () => {
 test('the homepage needs no asset requests to the remote server', () => {
   assert.deepEqual(readdirSync(output + '/assets').sort(), ['_headers', 'index.html'])
   assert.doesNotMatch(html, /<script src|rel="stylesheet"|data:image/)
-  const icon = 'https://electerm.org/electerm.png'
+  const icon = 'https://electerm.org/apple-touch-icon.png'
   assert.ok(html.includes('<link rel="icon" href="' + icon + '">'))
   assert.ok(html.includes('<img src="' + icon + '"'))
   assert.ok(headers.includes('img-src ' + icon + ' '))

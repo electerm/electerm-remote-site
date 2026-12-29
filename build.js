@@ -11,7 +11,7 @@ import linkCategories from './src/data/links.js'
 
 const root = process.cwd()
 const worker = WorkerConfigSchema.parse(config.worker)
-const icon = 'https://electerm.org/electerm.png'
+const icon = 'https://electerm.org/apple-touch-icon.png'
 const [styles, bundle] = await Promise.all([
   readFile('src/css/home.styl', 'utf8'),
   build({

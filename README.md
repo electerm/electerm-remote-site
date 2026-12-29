@@ -13,7 +13,7 @@ Use Node.js 24 and run `npm ci`, then `npm test` and `npm run build`. The build 
 The site follows [electerm.org](https://github.com/electerm/electerm.org) and builds without a checkout of the main website.
 
 - `src/views/index.pug` assembles the sections under `src/views/parts/`.
-- `src/css/home.styl` imports the component styles. SVGs live in `src/static/`. The header and favicon use [the main site logo](https://electerm.org/electerm.png) directly.
+- `src/css/home.styl` imports the component styles. SVGs live in `src/static/`. The header and favicon use [the main site logo](https://electerm.org/apple-touch-icon.png) directly.
 - `src/data/zh-cn.json` and `src/data/en.json` contain the page and guide copy. The initial HTML uses Chinese. Keep the keys in sync.
 - `src/data/links.js` mirrors the three link categories from the main site's `bin/data.js`. Use absolute URLs for resources on electerm.org.
 - `src/js/pages/home.js` bundles the modules under `src/js/parts/` with esbuild.
