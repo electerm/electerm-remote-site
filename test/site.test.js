@@ -72,3 +72,25 @@ test('the production script and publisher match electerm.org', () => {
   assert.ok(connect.includes('https://remote-status.electerm.org'))
   assert.ok(connect.includes('https://*.google-analytics.com'))
 })
+
+test('both Internet guides describe password access and the free service links to its limits', () => {
+  const limits = html.match(/<section id="free-limits"[^]*?<\/section>/)[0]
+  assert.equal((limits.match(/<dd /g) || []).length, 4)
+  assert.ok(limits.includes('href="https://remote-status.electerm.org/"'))
+  assert.ok(limits.includes('Electerm-Remote#免费服务器限制'))
+  for (const locale of ['zh-cn', 'en']) {
+    const copy = JSON.parse(readFileSync('src/data/' + locale + '.json'))
+    const [free, lan, custom] = copy.guides
+    assert.ok(free.steps[0].body.includes('remote.electerm.org'))
+    for (const guide of [free, custom]) {
+      assert.match(guide.steps[2].body, /without a confirmation prompt|不会再弹窗确认|无需被控端再次确认/)
+    }
+    assert.match(lan.note, /includes the password|包含密码/)
+    assert.equal(copy.limitsAnchor, locale === 'en' ? 'free-server-limits' : '免费服务器限制')
+    assert.match(copy.durationValue, /^5 /)
+    assert.match(copy.capacityValue, /\b10\b/)
+    assert.match(copy.invitationsValue, /100.*10 /)
+    assert.ok(copy.trafficValue.includes('100 GB'))
+    assert.ok(copy.limitsNote.includes('00:00'))
+  }
+})

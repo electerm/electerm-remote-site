@@ -15,3 +15,15 @@ section#guide.guide(aria-labelledby='guide-title')
       p.note
         +symbol('info')
         span#hint= lang.guides[0].note
+    section#free-limits(aria-labelledby='limits-title')
+      .limits-top
+        h3#limits-title(data-i18n='limitsTitle')= lang.limitsTitle
+        a(href=dashboard data-i18n='liveUsage')= lang.liveUsage
+      dl
+        each key in ['duration', 'capacity', 'invitations', 'traffic']
+          div
+            dt(data-i18n=key)= lang[key]
+            dd(data-i18n=key+'Value')= lang[key+'Value']
+      p
+        span(data-i18n='limitsNote')= lang.limitsNote
+        a(href='https://github.com/electerm/electerm/wiki/Electerm-Remote#' + lang.limitsAnchor data-i18n='limitsGuide')= lang.limitsGuide

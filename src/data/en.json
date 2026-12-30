@@ -1,7 +1,7 @@
 {
   "title": "Electerm Remote · Remote desktop",
   "heading": "Remote desktop,<br>right in <strong>Electerm.</strong>",
-  "lead": "Share your screen and control a second computer with your mouse and keyboard. Connect over a LAN or the internet without an account.",
+  "lead": "Share a screen and control the mouse and keyboard with the Electerm desktop app on both computers. Connect over a LAN or the internet without an account.",
   "download": "Get Electerm",
   "guide": "How to connect",
   "section": "Connect two computers",
@@ -10,22 +10,22 @@
   "status": "Service status ↗",
   "guides": [
     {
-      "name": "Official service",
+      "name": "Free server",
       "steps": [
         {
+          "title": "Choose the free server",
+          "body": "On the host, select remote.electerm.org in Settings → Electerm Remote. Use a temporary password for one visit or save a static password for a reusable link."
+        },
+        {
           "title": "Start sharing",
-          "body": "On the host, open Settings → Electerm Remote. Select Official and click Start sharing."
+          "body": "Click Start sharing. Send the invitation link and password separately to someone you trust. The link itself contains no password."
         },
         {
-          "title": "Join as the viewer",
-          "body": "Send the invitation and password separately. The viewer pastes the link into Quick Connect and enters the password."
-        },
-        {
-          "title": "Approve on the host",
-          "body": "Only accept requests from people you trust. Click Stop sharing when you’re done."
+          "title": "Connect from the viewer",
+          "body": "On the other computer, paste the link into Quick Connect and enter the password. Control starts immediately, without a confirmation prompt on the host."
         }
       ],
-      "note": "The official preview allows five minutes per session. Both desktops need a version of Electerm with internet support."
+      "note": "Locking the host leaves sharing on. Choose Stop sharing or Stop listening to end access."
     },
     {
       "name": "LAN",
@@ -43,7 +43,7 @@
           "body": "Paste the link into Quick Connect and press Enter. Click Stop sharing on the host when done."
         }
       ],
-      "note": "The temporary LAN link includes the password. Anyone who can reach the host with it can take control without further approval. Only share on a trusted network."
+      "note": "The temporary LAN link includes the password. Anyone who can reach the host with this link can take control immediately. Share it privately on a trusted network."
     },
     {
       "name": "Self-hosted",
@@ -54,17 +54,30 @@
         },
         {
           "title": "Start sharing",
-          "body": "Open Settings → Electerm Remote on the host. Select Custom server, enter the hostname and port, then click Start sharing."
+          "body": "On the host, open Settings → Electerm Remote. Select Custom server, enter the hostname and optional port, then click Start sharing."
         },
         {
-          "title": "Invite and approve",
-          "body": "Send the invitation and password separately. Once the viewer joins via Quick Connect, approve the request on the host."
+          "title": "Connect from the viewer",
+          "body": "Send the link and password separately. The viewer pastes the link into Quick Connect and enters the password. Control starts without a confirmation prompt on the host."
         }
       ],
-      "note": "Use desktop apps with internet support. Your server sets the session duration and capacity."
+      "note": "Your server sets the duration and capacity. Choose Stop sharing on the host to end access."
     }
   ],
   "setup": "Deployment guide ↗",
+  "limitsTitle": "Free server limits",
+  "liveUsage": "Live usage ↗",
+  "limitsGuide": "Limits and troubleshooting ↗",
+  "limitsAnchor": "free-server-limits",
+  "duration": "Session limit",
+  "durationValue": "5 minutes",
+  "capacity": "Session slots",
+  "capacityValue": "10 total",
+  "invitations": "Waiting invitations",
+  "invitationsValue": "100 · 10 min each",
+  "traffic": "Daily outbound traffic",
+  "trafficValue": "100 GB shared",
+  "limitsNote": "Everyone shares the slots and outbound traffic. The traffic allowance resets at 00:00 UTC. Per-IP limits may shorten a session.",
   "states": {
     "unknown": "Service status",
     "operational": "Operational",
