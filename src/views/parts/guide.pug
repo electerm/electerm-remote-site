@@ -6,6 +6,14 @@ section#guide.guide(aria-labelledby='guide-title')
         each mode, index in lang.guides
           button(aria-pressed=index === 0 ? 'true' : 'false')= mode.name
     div(aria-live='polite')
+      #self-host(hidden)
+        .deploy-top
+          h3(data-i18n='deployTitle')= lang.deployTitle
+          a(href=installer data-i18n='viewScript')= lang.viewScript
+        p(data-i18n='deployRequirements')= lang.deployRequirements
+        .deploy-command
+          code#command= 'curl -fsSL ' + installer + ' | sh'
+          button#copy-command(type='button' data-i18n='copyCommand')= lang.copyCommand
       ol
         each step, index in lang.guides[0].steps
           li
@@ -14,7 +22,10 @@ section#guide.guide(aria-labelledby='guide-title')
             p= step.body
       p.note
         +symbol('info')
-        span#hint= lang.guides[0].note
+        span
+          span#hint= lang.guides[0].note
+          = ' '
+          a#setup(href=server + '#self-host-with-docker-compose' data-i18n='setup' hidden)= lang.setup
     section#free-limits(aria-labelledby='limits-title')
       .limits-top
         h3#limits-title(data-i18n='limitsTitle')= lang.limitsTitle

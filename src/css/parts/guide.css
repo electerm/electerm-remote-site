@@ -83,12 +83,45 @@
 .note .i {
   color: var(--green);
 }
-.note a {
+.note a,
+.deploy-top a {
   color: var(--green);
   font-weight: 550;
 }
-.note a:hover {
+.note a:hover,
+.deploy-top a:hover {
   text-decoration: underline;
+}
+#self-host {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.deploy-command {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 12px 14px 12px 20px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+}
+.deploy-command code {
+  flex: 1;
+  font: 14px/1.65 ui-monospace, monospace;
+  word-break: break-all;
+  user-select: all;
+}
+.deploy-command button {
+  padding: 7px 15px;
+  border-radius: 6px;
+  background: #ddf3e9;
+  color: var(--ink);
+  font-weight: 600;
+}
+.deploy-command button:hover {
+  background: #fff;
 }
 #free-limits {
   margin-top: 30px;
@@ -97,14 +130,16 @@
   color: var(--muted);
   font-size: 14px;
 }
-.limits-top {
+.limits-top,
+.deploy-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
 }
-.limits-top h3 {
+.limits-top h3,
+.deploy-top h3 {
   margin: 0;
   color: var(--ink);
 }
@@ -133,6 +168,16 @@
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 790px) {
+  .deploy-command {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 14px;
+  }
+  .deploy-command code {
+    width: 100%;
+    font-size: 13px;
+  }
   #free-limits dl {
     grid-template-columns: repeat(2, 1fr);
   }

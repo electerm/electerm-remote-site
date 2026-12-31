@@ -5,7 +5,13 @@
   "download": "Get Electerm",
   "guide": "How to connect",
   "section": "Connect two computers",
-  "deploy": "Self-host ↗",
+  "deploy": "Self-host",
+  "deployTitle": "Run on your Linux server",
+  "deployRequirements": "Requires curl, tar and Docker with the Compose plugin. Allow TCP 8443 from both desktops and keep port 8787 private.",
+  "viewScript": "View script ↗",
+  "copyCommand": "Copy",
+  "copied": "Copied",
+  "copyManually": "Copy manually",
   "source": "Server source ↗",
   "status": "Service status ↗",
   "guides": [
@@ -49,19 +55,19 @@
       "name": "Self-hosted",
       "steps": [
         {
-          "title": "Deploy the server",
-          "body": "Start the server with Docker Compose. Forward /v1 through an HTTPS reverse proxy with WebSocket support."
+          "title": "Start the server",
+          "body": "Run the command above over SSH. Keep the server fingerprint it prints for both desktops. You don’t need a domain or reverse proxy."
         },
         {
           "title": "Start sharing",
-          "body": "On the host, open Settings → Electerm Remote. Select Custom server, enter the hostname and optional port, then click Start sharing."
+          "body": "On the host, open Settings → Electerm Remote → Custom server. Enter your server’s IP and port (e.g. 203.0.113.10:8443), click Start sharing and verify the fingerprint."
         },
         {
           "title": "Connect from the viewer",
-          "body": "Send the link and password separately. The viewer pastes the link into Quick Connect and enters the password. Control starts without a confirmation prompt on the host."
+          "body": "Send the link and password separately. The viewer pastes the link into Quick Connect, verifies the fingerprint and enters the password. Control starts without a confirmation prompt on the host."
         }
       ],
-      "note": "Your server sets the duration and capacity. Choose Stop sharing on the host to end access."
+      "note": "Both desktops must support server fingerprint verification. If the fingerprint differs, stop and check the server."
     }
   ],
   "setup": "Deployment guide ↗",

@@ -4,7 +4,7 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "node build.js && python3 -m http.server 8788 --bind 127.0.0.1 --directory dist",
+    "dev": "node build.js && python3 -m http.server 8788 --bind 127.0.0.1 --directory public",
     "test": "node --test",
     "build": "node build.js && cf deploy --prebuilt --dry-run",
     "deploy": "npm run build && cf deploy --prebuilt"

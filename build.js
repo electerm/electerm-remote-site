@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { cp, lstat, readFile, rm, writeFile } from 'node:fs/promises'
+import { basename } from 'node:path'
 import { WorkerConfigSchema } from '@cloudflare/config'
 import { cleanBuildOutputDir, writeAssets, writeRootConfig, writeWorkerConfig } from '@cloudflare/build-output-utils'
-import config from './cloudflare.config.ts'
+import config, { isPublicName } from './cloudflare.config.ts'
 import pug from 'pug'
 import stylus from 'stylus'
 import { build } from 'esbuild'
@@ -23,12 +24,13 @@ const [styles, bundle] = await Promise.all([
   })
 ])
 
-// Render one asset for the exact root route. No site assets use broker paths.
+// Keep the homepage self-contained. Only an explicit request downloads the installer.
 const css = stylus(styles).set('filename', 'src/css/home.styl').set('include css', true).render()
 const js = bundle.outputFiles[0].text
 const page = pug.renderFile('src/views/index.pug', {
   lang, linkCategories, css, js,
   icon,
+  installer: 'https://remote.electerm.org/scripts/deploy.sh',
   server: 'https://github.com/electerm/electerm-remote-server',
   dashboard: 'https://remote-status.electerm.org/'
 })
@@ -51,16 +53,26 @@ const headers = `/
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
   Cache-Control: public, max-age=60, no-transform
+
+/*.sh
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache, no-transform
 `
 
-await mkdir('dist', { recursive: true })
-await writeFile('dist/index.html', page)
-await writeFile('dist/_headers', headers)
+// Rebuild from source so deleted files disappear from both preview and deployment.
+await rm('public', { recursive: true, force: true })
+await cp('src/static', 'public', {
+  recursive: true,
+  async filter (source) {
+    if (!isPublicName(basename(source))) return false
+    if ((await lstat(source)).isSymbolicLink()) throw new Error('Cannot publish symlink: ' + source)
+    return true
+  }
+})
+await writeFile('public/index.html', page)
+await writeFile('public/_headers', headers)
 await cleanBuildOutputDir(root)
 await writeRootConfig({ root, buildContext: { mode: 'production', isPreview: false } })
 await writeWorkerConfig({ root, config: worker })
-await writeAssets({
-  root,
-  sourceDirectory: 'dist',
-  filter: file => file === 'index.html' || file === '_headers'
-})
+await writeAssets({ root, sourceDirectory: 'public' })

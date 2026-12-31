@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { getWorkerDir } from '@cloudflare/build-output-utils'
 import '../build.js'
@@ -10,12 +10,17 @@ const read = file => readFileSync(output + '/' + file, 'utf8')
 const html = read('assets/index.html')
 const headers = read('assets/_headers')
 
-test('only the exact homepage is routed to this Worker', () => {
+test('static folders share routes without intercepting the broker', () => {
   const worker = JSON.parse(read('worker.config.json'))
   assert.equal(worker.name, 'electerm-remote-site')
-  assert.deepEqual(worker.triggers, [
-    { type: 'fetch', pattern: 'remote.electerm.org/', zone: 'electerm.org' }
-  ])
+  const patterns = worker.triggers.map(trigger => trigger.pattern)
+  assert.ok(patterns.includes('remote.electerm.org/'))
+  assert.ok(patterns.includes('remote.electerm.org/scripts/*'))
+  assert.ok(patterns.includes('remote.electerm.org/images/*'))
+  for (const path of ['v1', 'api/status', 'healthz', 'admin', 'admin/data']) {
+    const url = 'remote.electerm.org/' + path
+    assert.ok(!patterns.some(p => p.endsWith('*') ? url.startsWith(p.slice(0, -1)) : url === p))
+  }
   assert.equal(worker.domains, undefined)
   assert.equal(worker.workersDev, false)
   assert.equal(worker.previewUrls, false)
@@ -23,7 +28,6 @@ test('only the exact homepage is routed to this Worker', () => {
 })
 
 test('the homepage needs no asset requests to the remote server', () => {
-  assert.deepEqual(readdirSync(output + '/assets').sort(), ['_headers', 'index.html'])
   assert.doesNotMatch(html, /<script src|rel="stylesheet"|data:image/)
   const icon = 'https://electerm.org/apple-touch-icon.png'
   assert.ok(html.includes('<link rel="icon" href="' + icon + '">'))
@@ -51,6 +55,28 @@ test('resource links point to their original sites in both locales', () => {
     }
     assert.equal(copy.guides.length, 3)
     for (const guide of copy.guides) assert.equal(guide.steps.length, 3)
+  }
+})
+
+test('the Worker serves the tested installer unchanged as plain text', () => {
+  assert.equal(read('assets/scripts/deploy.sh'), readFileSync('src/static/scripts/deploy.sh', 'utf8'))
+  assert.ok(headers.includes('\n/*.sh\n  Content-Type: text/plain; charset=utf-8\n'))
+})
+
+test('the Self-hosted guide and README offer the same one-line installer', () => {
+  const url = 'https://remote.electerm.org/scripts/deploy.sh'
+  const command = 'curl -fsSL ' + url + ' | sh'
+  assert.ok(html.includes('<div id="self-host" hidden>'))
+  assert.ok(html.includes('href="' + url + '"'))
+  assert.ok(html.includes('<code id="command">' + command + '</code>'))
+  assert.ok(readFileSync('README.md', 'utf8').includes('\n' + command + '\n'))
+  for (const locale of ['zh-cn', 'en']) {
+    const copy = JSON.parse(readFileSync('src/data/' + locale + '.json'))
+    assert.match(copy.deployRequirements, /Docker.*8443.*8787/)
+    const [, host, viewer] = copy.guides[2].steps
+    assert.ok(host.body.includes(':8443'))
+    for (const step of [host, viewer]) assert.match(step.body, /fingerprint|指纹/)
+    assert.ok(copy.copied && copy.copyManually)
   }
 })
 
